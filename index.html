@@ -1497,7 +1497,14 @@ body.compare-open { overflow: hidden; }
   padding: 46px clamp(20px, 4vw, 44px) 36px;
   pointer-events: none;
 }
-.compare-after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare-after {
+  clip-path: inset(0 0 0 var(--pos, 50%));
+  /* Непрозрачный фон слоя «Стало»: он закрывает текст «Было» под собой,
+     иначе при сдвиге полоски две версии текста накладываются друг на друга. */
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(230, 183, 92, .16) 0%, transparent 42%),
+    radial-gradient(130% 130% at 0% 100%, #1d564b 0%, #103a34 48%, #0a2723 100%);
+}
 .compare-slide-title {
   font-family: var(--display);
   font-weight: 600;
