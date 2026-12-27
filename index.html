@@ -2152,6 +2152,112 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
   .section--paper + .section--paper { padding-top: 14px !important; }
   a { color: #000 !important; text-decoration: none; }
 }
+
+/* ---------- Поля письма и почта Деда Мороза ---------- */
+
+.letter-tip--link { border-left-color: transparent; padding-left: 0; margin-top: 10px; }
+.letter-tip--link a {
+  color: var(--gold-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.letter-tip--link a:hover { color: var(--cream); }
+
+.letter-field {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(22, 42, 37, .17);
+}
+.letter-field .letter-label + .letter-input { margin-bottom: 8px; }
+.letter-label {
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--berry-ink);
+}
+.letter-input {
+  width: 100%;
+  border: 1.5px solid rgba(22, 42, 37, .3);
+  border-radius: 10px;
+  background: #fffdf6;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: .96rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.letter-input::placeholder { color: rgba(22, 42, 37, .45); }
+.letter-input:focus { outline: none; border-color: var(--berry-ink); box-shadow: 0 0 0 3px rgba(230, 183, 92, .45); }
+textarea.letter-input { resize: vertical; min-height: 86px; }
+
+.section--mail {
+  background:
+    radial-gradient(55% 50% at 50% 0%, rgba(230, 183, 92, .14), transparent 65%),
+    linear-gradient(180deg, #0a2824 0%, #04140f 100%);
+  color: var(--cream);
+  border-top: 1px solid rgba(246, 238, 219, .06);
+}
+.section--mail .eyebrow { color: var(--gold-2); }
+.section--mail .section-lead { color: #e6ddc9; }
+.mail-inner { max-width: 820px; }
+.mail-gate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.mail-gate .mail-pass {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: rgba(246, 238, 219, .08);
+  border-color: rgba(230, 183, 92, .4);
+  color: var(--cream);
+}
+.mail-gate .mail-pass::placeholder { color: rgba(246, 238, 219, .55); }
+.mail-gate .mail-pass:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(230, 183, 92, .28); }
+.mail-status {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--cream-dim);
+  min-height: 1.2em;
+}
+.mail-list { display: grid; gap: 12px; margin-top: 18px; }
+.mail-item {
+  border: 1px solid rgba(230, 183, 92, .3);
+  border-radius: 16px;
+  background: rgba(9, 36, 32, .72);
+  padding: 16px 18px;
+  box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .9);
+}
+.mail-meta {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: var(--gold-2);
+}
+.mail-text {
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #f6eedb;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mail-picked { margin-top: 8px; font-size: .86rem; line-height: 1.5; color: var(--cream-dim); }
+.mail-empty { color: var(--cream-dim); font-size: .95rem; }
+
+@media (max-width: 620px) {
+  .mail-gate .send-letter { width: 100%; justify-content: center; }
+  .mail-item { padding: 14px 14px; }
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -2180,6 +2286,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
       <a href="#code" data-nav="code">Код</a>
       <a href="#typos" data-nav="typos">Опечатки</a>
       <a href="#letter" data-nav="letter">Пожелания</a>
+      <a href="#mailbox" data-nav="mailbox" title="Почта Деда Мороза">Почта</a>
       <a href="#finale" data-nav="finale">Итог</a>
     </nav>
     <a class="head-cta" href="#deck">К слайдам <span aria-hidden="true">→</span></a>
@@ -2250,9 +2357,9 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
       <h2 class="section-title" id="about-title" data-reveal="">Тринадцать слайдов, один динозаврик<br>и новогоднее настроение</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p class="about-lead" data-reveal="">«PYTHON RUNNER» — ученическая презентация Апахина Михаила, ученика школы KIBERone. В обновлённой версии тринадцать слайдов, и все они об одном проекте — игре, которую автор задумал по мотивам динозаврика из Google Chrome.</p>
-          <p data-reveal="" style="--d:.08s">Первые пять слайдов — обложка, идея, цель и два слайда про инструменты (язык Python и среду PyCharm). Следующие семь — правила игры, код, процесс разработки, сложности и решения, чему автор научился, заготовка «Демонстрация» и заключение. Последний слайд — «Спасибо за внимание!». Ниже каждый слайд разобран по порядку: сначала дословно то, что написано на нём, затем объяснение, что эти слова значат.</p>
-          <p data-reveal="" style="--d:.14s">В старой версии текст был с опечатками, а финальный слайд хранил заглушки шаблона. В обновлённой версии опечатки исправлены, финал переписан, а вместо «Thank You!» теперь «Спасибо за внимание!». Старый текст сохранён в разделе «Опечатки» — там видно, что было и что стало.</p>
+          <p class="about-lead" data-reveal="">«PYTHON RUNNER» — ученическая презентация Апахина Михаила, ученика школы KIBERone. Тринадцать слайдов, и все они об одном проекте — игре, которую автор задумал по мотивам динозаврика из Google Chrome.</p>
+          <p data-reveal="" style="--d:.08s">Первые пять слайдов — обложка, идея, цель и два слайда про инструменты (язык Python и среду PyCharm). Следующие — правила игры, код, процесс разработки, сложности, чему автор научился, «Демонстрация игры» и заключение. Последний слайд — «Спасибо за внимание!» с приглашением на этот сайт. Ниже каждый слайд разобран по порядку: сначала дословно то, что написано на нём, затем объяснение, что эти слова значат.</p>
+          <p data-reveal="" style="--d:.14s">В финальной версии ещё остались опечатки («у тея», «в торой», «хых», «вобрал») и заглушки шаблона — поле «Date» на слайдах 6–13 и «Your Footer Here» на слайде 6. Мы их не прячем: на доске слайдов они видны как есть, а в разделе «Опечатки» показано, как их исправить.</p>
           <p class="about-note" data-reveal="" style="--d:.2s">Оформление презентации — готовый новогодний шаблон: тёмно-зелёный фон, еловые ветки, красные шары и ягоды. В заметках к слайдам в файле указан его автор — PresentationGO.com.</p>
         </div>
 
@@ -2286,7 +2393,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
             </div>
             <div>
               <dt>Чего не хватает</dt>
-              <dd>Демонстрации: слайд «Демонстрация» пока пустой, скриншотов и видео игры нет.</dd>
+              <dd>Демонстрации: на слайде «Демонстрация игры» пока только заголовок и два смайлика — скриншотов и видео нет.</dd>
             </div>
           </dl>
           <p class="passport-postmark" aria-hidden="true">Новый год<br>✦<br>13 слайдов<br>✦</p>
@@ -2317,7 +2424,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
           <button type="button" class="ornament" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-title="Как пришла идея">
             <span class="ornament-ball">02</span><span class="ornament-label">Идея</span>
           </button>
-          <button type="button" class="ornament" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-title="Цель и задачи проекта">
+          <button type="button" class="ornament" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-title="Цель и задача проекта">
             <span class="ornament-ball">03</span><span class="ornament-label">Цель</span>
           </button>
           <button type="button" class="ornament" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-title="На чём делался проект: Python и PyCharm">
@@ -2329,19 +2436,19 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
           <button type="button" class="ornament" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1" data-title="Как работает проект: правила игры">
             <span class="ornament-ball">06</span><span class="ornament-label">Правила</span>
           </button>
-          <button type="button" class="ornament" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-title="Код проекта: четыре фрагмента из runner2.py">
+          <button type="button" class="ornament" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false" tabindex="-1" data-title="Код проекта: очки и рекорд">
             <span class="ornament-ball">07</span><span class="ornament-label">Код</span>
           </button>
           <button type="button" class="ornament" role="tab" id="tab-8" aria-controls="panel-8" aria-selected="false" tabindex="-1" data-title="Процесс разработки">
             <span class="ornament-ball">08</span><span class="ornament-label">Процесс</span>
           </button>
-          <button type="button" class="ornament" role="tab" id="tab-9" aria-controls="panel-9" aria-selected="false" tabindex="-1" data-title="Сложности и решения">
-            <span class="ornament-ball">09</span><span class="ornament-label">Сложности</span>
+          <button type="button" class="ornament" role="tab" id="tab-9" aria-controls="panel-9" aria-selected="false" tabindex="-1" data-title="С какими сложностями столкнулся и как их решил">
+            <span class="ornament-ball">09</span><span class="ornament-label">Трудности</span>
           </button>
           <button type="button" class="ornament" role="tab" id="tab-10" aria-controls="panel-10" aria-selected="false" tabindex="-1" data-title="Чему я научился">
             <span class="ornament-ball">10</span><span class="ornament-label">Навыки</span>
           </button>
-          <button type="button" class="ornament" role="tab" id="tab-11" aria-controls="panel-11" aria-selected="false" tabindex="-1" data-title="Демонстрация — слайд пока пустой">
+          <button type="button" class="ornament" role="tab" id="tab-11" aria-controls="panel-11" aria-selected="false" tabindex="-1" data-title="Демонстрация игры">
             <span class="ornament-ball">11</span><span class="ornament-label">Демо</span>
           </button>
           <button type="button" class="ornament" role="tab" id="tab-12" aria-controls="panel-12" aria-selected="false" tabindex="-1" data-title="Заключение">
@@ -2384,7 +2491,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                   <div class="replica-row">
                     <div class="replica-text">
                       <h3>Как пришла идея?</h3>
-                      <p>Меня вдохновила игра динозаврик из браузера Google Chrome. Этот динозаврик появляется только если у тебя нет интернета и играть в него можно бесконечно, так же как и в мою игру! Мне нравится эта игра, и я захотел сделать такую же свою.</p>
+                      <p>Меня вдохновила игра динозаврик из браузера Google Chrome. Этот динозаврик появляется только если у тея нет интернета и играть в него можно бесконечно, так же как и в мою игру!</p>
                     </div>
                     <div class="replica-art">
                       <img src="data:image/jpeg;base64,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EEXwMj7vDDzzDAQwDDTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzy0EEEEER/haO0www03GAzAwhDTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyoEEEEG3EaWL/jHHEV3EzAziwBDTzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzziA00kEWMYQUKWIE13E3GXAzAzQwDDzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzziRRhfnX316x7KbwRX2F2Vk3FyRjRiwBDzzzzzzzzzzzzzzzzzzzzzzzzzzzzziRAiii+/gQbm8MnLJE/dWWVk2VGzQjRjwhDzzzzzzzzzzzzzzzzzzzzzzzzzzzBiiiiiV4Q+ir4GkIIJxONcmXVm2VCzQjRjwBDzzzzzzzzzzzzzzzzzzzzzzzzgTRhxQClFr31w1HAIY5/wDyKDzNl1RptQosA8UoAU8888888888888888888888gMkkkkgdhdsNd9tNKe6mLwHi7zLllpVVI8UoUo8AA888888888888888888888gckkskkZlBvL+++88qm6PjAPyWHfxZVR5oUcoQs0oA08888888888888888888gUkoYYYIlNbvjSyyCBC6GkD2vKGvDdp5ppoUs8A8UoAU8888888888888888884E4cEkgs1R9r7atO6yuKGnXm/beGjDRp9Ftoc0oA8U8AS888888888888888884Ac0ocUUVVB9znuV736m67Ap3Tmmr7ztVZdcA8coU8coAC88888888888888888gE8cg88UUVJ5PbCi3XgRbvJ7O6SnDHZFllt4Us8Aco8qAC88888888888888884AUo8AooVVVVh/v22Wb/wC1LGsuq2963UWaWXAPFKAPKPKgAvPPPPPPPPPPPPPPPKgHLOFKLFVUXVZzw8ugoqmtmp222yaZZcWXIHLPIhPKPKgBvPPPPPPPPPPPPPPPIAPFKEKPEOabbddw74z05341/wAeOm1VmXRyBzBygB7h7yIBbzzzzzzzzzzzzzzzwADxyBzzwH30GOGF9/8AD/8Aww/43Y/XYXYPAHIPIAHvIvIAAHPPPPPPPPP/xAApEQEAAgAFBQACAgIDAAAAAAABABEhMUFQURAgMGFxobFw0UDhYIGR/9oACAEDAQE/EP5eXpV9TEWj3NLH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" alt="Белый 3D-человечек в новогоднем колпаке сидит на большом красном вопросительном знаке" width="108" height="108">
@@ -2398,9 +2505,8 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                 <p class="explain-lead">Источник вдохновения назван прямо: встроенная мини-игра Google Chrome про динозаврика. Её также называют Chrome Dino или T-Rex Runner.</p>
                 <p>Когда в браузере пропадает интернет, на странице ошибки появляется пиксельный тираннозавр. Он бежит по пустыне, а игрок нажимает пробел или стрелку вверх, чтобы перепрыгивать кактусы, и стрелку вниз, чтобы пригнуться перед летящим птеродактилем. Чем дальше бежит герой, тем быстрее становится игра.</p>
                 <p>Фраза «играть можно бесконечно» означает, что в игре нет последнего уровня и финала: счёт растёт, пока игрок не задел препятствие. Автор говорит, что в его игру тоже можно играть бесконечно, — значит, он задумал её такой же бесконечной.</p>
-                <p>Последняя фраза — ответ на вопрос «почему именно эта тема»: «Мне нравится эта игра, и я захотел сделать такую же свою».</p>
                 <ul>
-                  <li><strong>Что изменилось:</strong> в первой версии здесь было «у тея» — исправлено на «у тебя». Сравнение «было / стало» — в разделе «Опечатки».</li>
+                  <li><strong>Опечатка:</strong> «у тея» — правильно «у тебя». Сравнение «было / стало» — в разделе «Опечатки».</li>
                   <li><strong>Картинка:</strong> белый 3D-человечек в новогоднем колпаке сидит, подперев голову, на огромном красном вопросительном знаке. Она иллюстрирует вопрос из заголовка: автор размышляет, откуда взять идею.</li>
                 </ul>
               </div>
@@ -2415,9 +2521,9 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                   <span class="replica-tag">слайд 03 / 13</span>
                   <div class="replica-row">
                     <div class="replica-text">
-                      <h3>Цель и задачи проекта</h3>
-                      <p>Я просто хотел сделать игру, в которую можно играть как в динозаврике.</p>
-                      <p>Задачи: придумать правила, нарисовать героя и препятствия, написать код и проверить игру.</p>
+                      <h3>Цель и задача проекта</h3>
+                      <p>Я просто хотел сделать игру, в торой можно играть как в динозаврике.</p>
+                      <p>хых</p>
                     </div>
                     <div class="replica-art">
                       <img src="data:image/jpeg;base64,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" alt="Синяя галочка в круге из точек в новогоднем колпаке" width="108" height="108">
@@ -2430,9 +2536,9 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                 <p class="explain-label">Что это значит</p>
                 <p class="explain-lead">Цель проекта сформулирована одной фразой: сделать свою игру, в которую можно играть так же, как в динозаврика из Chrome, — то есть бесконечный «раннер», игру-бегунок.</p>
                 <p>Слово «просто» показывает, что это задумка для себя и для удовольствия, без сложного технического задания. Критериев достижения цели на слайде нет: не сказано, что именно должно быть в игре (герой, препятствия, управление, очки, скорость), сколько она должна длиться и к какому сроку должна быть готова.</p>
-                <p>Задачи перечислены отдельной строкой: придумать правила, нарисовать героя и препятствия, написать код и проверить игру. Это конкретные шаги, по которым видно, что цель выполнена.</p>
+                <p>Отдельного списка задач на слайде нет — только одна фраза о цели. Конкретные шаги (идея и механика игры, код, тестирование) появляются дальше, на слайде «Процесс разработки».</p>
                 <ul>
-                  <li><strong>Что изменилось:</strong> в первой версии были опечатка «в торой» и лишняя приписка «хых» — в новой версии их нет. Сравнение — в разделе «Опечатки».</li>
+                  <li><strong>Опечатки:</strong> «в торой» — правильно «в которую»; «хых» — лишняя приписка-смешок, которой на слайде быть не должно. Сравнение — в разделе «Опечатки».</li>
                   <li><strong>Картинка:</strong> синяя галочка в круге из точек в новогоднем колпаке — знак выполненной цели или правильного ответа.</li>
                 </ul>
               </div>
@@ -2477,8 +2583,8 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                   <span class="replica-tag">слайд 05 / 13</span>
                   <div class="replica-row">
                     <div class="replica-text">
-                      <h3>Почему я выбрал именно PyCharm?</h3>
-                      <p>PyCharm – это самая лучшая программа, которой я пользовался. И ещё я использовал её, потому что мы используем её на уроках, и поэтому я выбрал именно её.</p>
+                      <h3>Почему я вобрал именно PyCharm?</h3>
+                      <p>PyCharm – это самая лучшая программа которой я пользовался. И ещё я использовал её потому что мы используем её на уроках.</p>
                     </div>
                     <div class="replica-art">
                       <img src="data:image/jpeg;base64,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" alt="Белый 3D-человечек в новогоднем колпаке рядом с большим красным вопросительным знаком" width="108" height="108">
@@ -2496,7 +2602,7 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                 </ul>
                 <p>«Самая лучшая» — оценка от первого лица, а не результат сравнения: других сред разработки (например, IDLE, VS Code или Thonny) на слайде нет. Для рассказа о своём опыте это нормально, но на защите стоит уметь сказать, чем именно удобна PyCharm.</p>
                 <ul>
-                  <li><strong>Что изменилось:</strong> в первой версии в заголовке было «вобрал» — исправлено на «выбрал»; в тексте расставлены запятые.</li>
+                  <li><strong>Опечатки:</strong> в заголовке «вобрал» — правильно «выбрал»; в тексте не хватает запятых: «…программа, которой я пользовался. И ещё я использовал её, потому что мы используем её на уроках».</li>
                   <li><strong>Картинка:</strong> ещё один 3D-человечек в новогоднем колпаке, на этот раз рядом с большим красным вопросительным знаком. Она продолжает тему выбора и размышлений.</li>
                 </ul>
               </div>
@@ -2510,26 +2616,20 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                 <div class="replica">
                   <span class="replica-tag">слайд 06 / 13</span>
                   <h3>Как работает проект?</h3>
-                  <ul class="replica-list">
-                    <li>Цель игры — побить свой рекорд (как в динозаврике из Chrome)</li>
-                    <li>Управление: пробел — прыжок, «й» или q — выход</li>
-                    <li>Препятствия появляются случайно и бывают разной высоты</li>
-                    <li>Каждые 500 очков — новый уровень: скорость растёт, расстояние между препятствиями меньше</li>
-                    <li>Задел препятствие — игра заканчивается, показываются счёт и рекорд</li>
-                  </ul>
+                  <p>В моей игре надо побить собственный рекорд (как в динозаврике) Управление: клавиши пробел (прыжок), й (выход). Скорость увеличивается с каждыми 500 очками</p>
                 </div>
-                <figcaption>Слайд 6 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 6 из 13 · текст дословно; внизу осталась заглушка шаблона «Date» и «Your Footer Here»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Это слайд с правилами: зритель узнаёт, как играть, как победить и почему с каждой минутой становится сложнее.</p>
-                <p>Главное правило — побить собственный рекорд. Рекорд хранится в переменной <strong>record</strong>: она обновляется при каждом новом максимуме и живёт, пока открыта программа. Случайное выпадение — <strong>random.choice</strong> — выбирает высоту препятствия, поэтому два забега не похожи друг на друга.</p>
-                <p>Управление описано одним предложением: пробел — прыжок, «й» или q — выход. Это единственное место, где зритель узнаёт про клавиши.</p>
+                <p class="explain-lead">Это слайд с правилами: зритель узнаёт, что цель игры — побить собственный рекорд, какими клавишами управлять и когда растёт скорость.</p>
+                <p>Главное правило — побить собственный рекорд, как в динозаврике из Chrome. Рекорд хранится в переменной <strong>record</strong>: она обновляется при каждом новом максимуме, пока открыта программа.</p>
+                <p>Управление описано одной строкой: клавиша пробел — прыжок, «й» — выход. Это единственное место, где зритель узнаёт про клавиши.</p>
                 <ul>
-                  <li><strong>Уровень</strong> растёт каждые 500 очков: <code>level = score // 500 + 1</code>.</li>
-                  <li>Вместе с уровнем растёт скорость: задержка <code>tick</code> становится меньше, а препятствия появляются чаще.</li>
+                  <li><strong>Скорость растёт каждые 500 очков:</strong> в коде это <code>level = score // 500 + 1</code>, а задержка между кадрами <code>tick</code> становится меньше.</li>
+                  <li>Два предложения на слайде склеены без точки: «…(как в динозаврике) Управление: …», и не хватает запятой.</li>
                 </ul>
-                <div class="note"><strong>Чего не хватает на слайде:</strong> показано, каким символом нарисован герой (☺) и каким препятствие (☹), и не сказано, что поле имеет размер 60×9 символов. Это видно только в коде.</div>
+                <div class="note"><strong>Чего не хватает на слайде:</strong> не сказано про препятствия и столкновения, каким символом нарисован герой (☺) и препятствие (☹), что поле имеет размер 60×9 символов. Внизу — заглушки шаблона «Date» и «Your Footer Here».</div>
               </div>
             </div>
           </div>
@@ -2541,27 +2641,28 @@ html.js [data-reveal].in-view { opacity: 1; transform: none; }
                 <div class="replica replica--code">
                   <span class="replica-tag">слайд 07 / 13</span>
                   <h3>Код проекта</h3>
-                  <pre class="replica-code"><code>JUMP = [1, 2, 3, 4, 4, 4, 3, 2, 1]
-# высота прыжка по кадрам
-if k == " " and jump_i is None:
-    jump_i = 0
-# пробел запускает прыжок с земли
-level = score // 500 + 1
-# каждые 500 очков — новый уровень
-if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
-# препятствие выше прыжка — игра окончена</code></pre>
+                  <pre class="replica-code"><code>score += 1
+record = max(record, score)</code></pre>
+                  <p><strong>Объяснение:</strong></p>
+                  <ul class="replica-list">
+                    <li>score += 1 — добавляет одно очко.</li>
+                    <li>record — хранит лучший результат.</li>
+                    <li>max() — выбирает наибольшее значение.</li>
+                    <li>Результат: игра считает очки и автоматически обновляет рекорд.</li>
+                  </ul>
                 </div>
-                <figcaption>Слайд 7 из 13 · четыре строки из runner2.py с пояснениями</figcaption>
+                <figcaption>Слайд 7 из 13 · текст дословно; внизу — заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Самый технический слайд: четыре коротких фрагмента из <code>runner2.py</code>, каждый — с пояснением одной строкой.</p>
-                <p>Первый фрагмент, <strong>JUMP</strong>, — список высот прыжка по кадрам: герой поднимается 1 → 2 → 3 → 4, замирает наверху и плавно опускается. Второй — условие старта прыжка: пробел срабатывает, только когда предыдущий прыжок закончен (<code>jump_i is None</code>).</p>
-                <p>Третий — уровень: до 499 очков первый, с 500 — второй, с 1000 — третий. Четвёртый — столкновение: если в колонке героя (<code>PLAYER_X</code>) есть препятствие и оно выше текущей высоты прыжка, игра заканчивается.</p>
+                <p class="explain-lead">Слайд о том, как считаются очки и рекорд: две строки кода и четыре пояснения к ним.</p>
+                <p><strong>score += 1</strong> — короткая запись команды «прибавить единицу». Когда герой перепрыгнул препятствие, счётчик очков увеличивается на один. Так игра и считает результат забега.</p>
+                <p><strong>record = max(record, score)</strong> — обновление рекорда. Функция <code>max()</code> выбирает наибольшее из двух чисел, поэтому в <strong>record</strong> остаётся лучший результат: старый рекорд или новый счёт — смотря что больше.</p>
                 <ul>
-                  <li>Фрагменты — выжимка: в файле <code>runner2.py</code> 254 строки, здесь показаны только четыре самые показательные.</li>
-                  <li>Подробный разбор этих же строк есть ниже, в разделе «Как устроена игра».</li>
+                  <li>Строка <code>score += 1</code> срабатывает в игровом цикле, когда герой проходит препятствие, а <code>record</code> обновляется сразу за ней.</li>
+                  <li>Подробнее о других важных строках <code>runner2.py</code> — ниже, в разделе «Как устроена игра».</li>
                 </ul>
+                <div class="note"><strong>Чего не хватает на слайде:</strong> внизу осталась заглушка шаблона «Date»; не сказано, где именно в коде находятся эти строки.</div>
               </div>
             </div>
           </div>
@@ -2574,24 +2675,23 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
                   <span class="replica-tag">слайд 08 / 13</span>
                   <h3>Процесс разработки</h3>
                   <ul class="replica-list">
-                    <li>Придумал идею и правила игры: герой бежит и перепрыгивает препятствия</li>
-                    <li>Сделал поле 60×9 символов: герой ☺, препятствия ☹</li>
-                    <li>Сначала игра была простой, потом добавлял уровни, рекорд и ускорение</li>
-                    <li>Написал код на Python в PyCharm: прыжок, препятствия, очки, уровни</li>
-                    <li>Проверял игру и исправлял ошибки</li>
+                    <li>Сначала я придумал идею игры и её механику.</li>
+                    <li>Затем написал код на Python, добавил персонажа, препятствия и управление.</li>
+                    <li>После этого протестировал игру и исправил ошибки.</li>
                   </ul>
                 </div>
-                <figcaption>Слайд 8 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 8 из 13 · текст дословно; внизу — заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Слайд-маршрут: пять шагов от идеи до готовой игры. Он показывает, что работа шла по порядку и что игра усложнялась постепенно.</p>
-                <p>Сначала — правила и поле: экран состоит из 60 столбцов и 9 строк, герой обозначен символом ☺, препятствия — символом ☹. Такой текстовый экран (<em>ASCII-графика</em>) рисуется обычными символами в консоли, без отдельных картинок.</p>
-                <p>Дальше — код в PyCharm и проверка: автор запускал игру, замечал ошибки и исправлял их. Слова «сначала игра была простой» подтверждаются кодом: высокие препятствия появляются только с третьего уровня, а скорость растёт вместе с очками.</p>
+                <p class="explain-lead">Слайд-маршрут: три шага от идеи до проверенной игры. Он показывает, что работа шла по порядку.</p>
                 <ul>
-                  <li>Каждый шаг — отдельная задача, а вместе они и есть план проекта.</li>
-                  <li>Порядок шагов совпадает с порядком на странице: код → сложности → чему научился.</li>
+                  <li><strong>Сначала — идея и механика.</strong> Механика — это правила игры: герой бежит, перепрыгивает препятствия и набирает очки.</li>
+                  <li><strong>Затем — код.</strong> Автор написал игру на Python в PyCharm: добавил персонажа ☺, препятствия ☹ и управление пробелом.</li>
+                  <li><strong>После — тест.</strong> Автор запускал игру, замечал ошибки и исправлял их.</li>
                 </ul>
+                <p>Каждый шаг — отдельная задача, а вместе они и есть план проекта. Порядок шагов совпадает с порядком на странице: код → сложности → чему научился.</p>
+                <div class="note"><strong>Чего не хватает на слайде:</strong> не сказано, что поле имеет размер 60×9 символов и как выглядит герой; подробности — в разделе «Как устроена игра». Внизу осталась заглушка «Date».</div>
               </div>
             </div>
           </div>
@@ -2602,24 +2702,20 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
               <figure class="replica-wrap">
                 <div class="replica">
                   <span class="replica-tag">слайд 09 / 13</span>
-                  <h3>Сложности и решения</h3>
-                  <ul class="replica-list">
-                    <li>Прыжок был резким — придумал список JUMP: высота меняется по кадрам плавно</li>
-                    <li>Скорость росла слишком резко — сделал задержку tick, которая зависит от уровня</li>
-                    <li>Препятствия были одинаковыми — добавил random.choice для разной высоты</li>
-                    <li>Ошибки в коде — запускал программу в PyCharm и исправлял по очереди</li>
-                  </ul>
+                  <h3>С какими сложностями столкнулся и как их решил?</h3>
+                  <p>Было сложно реализовать прыжки и движение препятствий.</p>
+                  <p>Я разобрался с циклами и условиями, чтобы исправить работу игры.</p>
+                  <p>Также настроил увеличение сложности и проверку столкновений.</p>
                 </div>
-                <figcaption>Слайд 9 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 9 из 13 · текст дословно; внизу — заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Здесь автор честно рассказывает о том, что не получалось с первого раза, и как он это исправил.</p>
+                <p class="explain-lead">Здесь автор рассказывает, что не получалось с первого раза и как он это решил.</p>
                 <ul>
-                  <li><strong>Прыжок.</strong> Раньше герой «телепортировался» вверх одной командой, теперь высота идёт по списку JUMP: сначала вверх, потом вниз.</li>
-                  <li><strong>Скорость.</strong> Задержка между кадрами (<code>tick</code>) зависит от уровня и не опускается ниже <code>0.05</code> секунды — игра ускоряется, но остаётся играбельной.</li>
-                  <li><strong>Препятствия.</strong> <code>random.choice</code> выбирает высоту из списка, поэтому они разной высоты.</li>
-                  <li><strong>Ошибки.</strong> Автор не просто так пишет «исправлял по очереди»: в PyCharm ошибка видна сразу при запуске, и её можно править шаг за шагом.</li>
+                  <li><strong>Прыжки и движение препятствий.</strong> Самая сложная часть: герой должен плавно подниматься и опускаться, а препятствия — двигаться навстречу. В коде это список высот <code>JUMP</code> и вычитание скорости из координаты препятствия.</li>
+                  <li><strong>Циклы и условия.</strong> «Разобрался с циклами и условиями» — значит, понял, как работает игровой цикл <code>while True</code> и проверки <code>if</code>: нажата ли клавиша, столкнулся ли герой с препятствием.</li>
+                  <li><strong>Сложность и столкновения.</strong> Каждые 500 очков скорость растёт (<code>level = score // 500 + 1</code>), а столкновение проверяется по колонке героя <code>PLAYER_X</code>: если препятствие выше прыжка — игра окончена.</li>
                 </ul>
                 <div class="note"><strong>Совет:</strong> этот слайд — самый сильный в презентации: он показывает, что автор не только сделал игру, но и умеет объяснять свои решения.</div>
               </div>
@@ -2634,27 +2730,22 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
                   <span class="replica-tag">слайд 10 / 13</span>
                   <h3>Чему я научился</h3>
                   <ul class="replica-list">
-                    <li>Работать с циклами while и for</li>
-                    <li>Использовать списки и словари: JUMP, obstacles</li>
-                    <li>Писать функции: draw, play, wait_start, wait_restart</li>
-                    <li>Подключать модули random, time, os, sys, msvcrt</li>
-                    <li>Делать игру с уровнями, рекордом и управлением с клавиатуры</li>
-                    <li>Искать похожие проекты и решения в интернете и подстраивать их под себя</li>
-                    <li>Больше всего запомнилось, как написанный код оживает на экране</li>
+                    <li>Работать с переменными, циклами и условиями.</li>
+                    <li>Создавать игровые механики и управлять персонажем.</li>
+                    <li>Использовать случайные числа и находить ошибки в коде.</li>
                   </ul>
                 </div>
-                <figcaption>Слайд 10 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 10 из 13 · текст дословно; внизу — заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Итог обучения: список того, что автор умеет после этого проекта. Каждый пункт можно показать пальцем в коде.</p>
+                <p class="explain-lead">Итог обучения: три навыка, которые автор называет сам.</p>
                 <ul>
-                  <li><strong>Циклы:</strong> <code>while True</code> гоняет игровой цикл, <code>for</code> перебирает символы строки и списки клавиш.</li>
-                  <li><strong>Списки и словари:</strong> <code>JUMP</code> — список высот, <code>obstacles</code> — словарь «номер колонки → высота препятствия».</li>
-                  <li><strong>Функции:</strong> <code>draw</code> рисует экран, <code>play</code> — сам забег, <code>wait_start</code> и <code>wait_restart</code> — стартовый и финальный экраны.</li>
-                  <li><strong>Модули:</strong> <code>random</code> отвечает за случайность, <code>time</code> — за паузы, <code>os</code>, <code>sys</code> и <code>msvcrt</code> — за консоль и клавиатуру.</li>
+                  <li><strong>Переменные, циклы и условия.</strong> <code>score</code> и <code>record</code> хранят очки и рекорд, <code>while True</code> гоняет игровой цикл, а <code>if</code> проверяет нажатие клавиши и столкновения.</li>
+                  <li><strong>Игровые механики и управление персонажем.</strong> Прыжок по пробелу идёт по списку высот <code>JUMP</code>, препятствия появляются случайно и бывают разной высоты, а уровни меняются каждые 500 очков.</li>
+                  <li><strong>Случайные числа и ошибки в коде.</strong> <code>random.choice</code> выбирает высоту препятствия, а ошибки автор находил, запуская игру в PyCharm, и исправлял по очереди.</li>
                 </ul>
-                <p>Последние два пункта — про метод работы: автор искал похожие проекты и решения в интернете и подстраивал их под себя, а ярче всего запомнил момент, когда код впервые «ожил» на экране.</p>
+                <p>В файле <code>runner2.py</code> видно и большее: функции <code>draw</code>, <code>play</code>, <code>wait_start</code>, <code>wait_restart</code> и модули <code>random</code>, <code>time</code>, <code>os</code>, <code>sys</code>, <code>msvcrt</code>.</p>
               </div>
             </div>
           </div>
@@ -2665,17 +2756,14 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
               <figure class="replica-wrap">
                 <div class="replica replica--empty">
                   <span class="replica-tag">слайд 11 / 13</span>
-                  <h3>Демонстрация</h3>
-                  <span class="slide-empty" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 21h8M12 18v3" /></svg>
-                    Здесь будет игра
-                  </span>
+                  <h3>Демонстрация игры</h3>
+                  <span class="slide-empty" aria-hidden="true">☹️ 😊</span>
                 </div>
-                <figcaption>Слайд 11 из 13 · на слайде только заголовок</figcaption>
+                <figcaption>Слайд 11 из 13 · на слайде заголовок, два смайлика и заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Это заготовка для демонстрации: слайд пока пустой, на нём есть только заголовок. Автор наполнит его сам — например, вставит видео или скриншот игры.</p>
+                <p class="explain-lead">Это заготовка для демонстрации: на слайде заголовок «Демонстрация игры» и два смайлика ☹️ 😊, а самой игры, скриншота или видео пока нет.</p>
                 <p>Пустой слайд — нормальный этап работы: он напоминает, что перед защитой сюда нужно добавить доказательство: короткое видео забега или скриншот экрана с героем ☺ и препятствиями ☹.</p>
                 <ul>
                   <li>Если вставить видео — лучше короткое, 15–20 секунд, чтобы показать прыжок, смену уровня и экран «Игра окончена».</li>
@@ -2693,21 +2781,20 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
                   <span class="replica-tag">слайд 12 / 13</span>
                   <h3>Заключение</h3>
                   <ul class="replica-list">
-                    <li>Цель достигнута: игра работает, и в неё интересно играть</li>
-                    <li>Понравилось придумывать игру и сразу видеть результат</li>
-                    <li>Было интересно работать с Python и PyCharm</li>
-                    <li>Научился проверять код и не бояться ошибок</li>
-                    <li>В будущем хочу добавить новые препятствия, звук и картинки</li>
+                    <li>Мне понравилось создавать собственную игру.</li>
+                    <li>Было интересно придумывать игровые механики и проверять результат.</li>
+                    <li>В будущем я хотел бы добавить новые препятствия, персонажей и возможности.</li>
+                    <li>Я попрактиковался писать код.</li>
                   </ul>
                 </div>
-                <figcaption>Слайд 12 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 12 из 13 · текст дословно; внизу — заглушка шаблона «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Вывод: цель достигнута. Здесь же — что понравилось, чему научился и что хочется добавить дальше.</p>
-                <p>Автор честно отвечает на главный вопрос защиты: «Цель достигнута: игра работает». Дальше — впечатления от процесса и планы на будущее: новые препятствия, звук и картинки.</p>
-                <p>Фраза «Научился проверять код и не бояться ошибок» перекликается со слайдом «Сложности и решения»: ошибки были частью работы, а не провалом.</p>
-                <div class="note"><strong>Что можно было бы дополнить:</strong> сказать, какие именно препятствия и звуки появятся, и показать, как игра будет выглядеть в новой версии.</div>
+                <p class="explain-lead">Вывод: что автору понравилось, о чём он мечтает и чему научился.</p>
+                <p>«Мне понравилось создавать собственную игру» и «Было интересно придумывать игровые механики и проверять результат» — впечатления от работы. «В будущем я хотел бы добавить новые препятствия, персонажей и возможности» — планы на следующую версию, а «Я попрактиковался писать код» — короткий итог обучения.</p>
+                <p>Фраза про практику кода перекликается со слайдом «Чему я научился»: навыки, перечисленные там, автор получил в этом проекте.</p>
+                <div class="note"><strong>Что можно было бы дополнить:</strong> сказать прямо, что цель достигнута, и перечислить, какие именно препятствия и персонажи появятся в новой версии.</div>
               </div>
             </div>
           </div>
@@ -2719,15 +2806,17 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
                 <div class="replica replica--thanks">
                   <span class="replica-tag">слайд 13 / 13</span>
                   <p class="thanks-title">Спасибо за внимание!</p>
-                  <p class="thanks-sign">Апахин Михаил · ученик школы KIBERone</p>
+                  <p class="thanks-sign">Спасибо что вы посмотрели мою презентацию!</p>
+                  <p class="thanks-sign">Если что то было непонятно то пожалуйста посетите этот сайт!</p>
                 </div>
-                <figcaption>Слайд 13 из 13 · текст приведён дословно</figcaption>
+                <figcaption>Слайд 13 из 13 · текст дословно; внизу — заглушки шаблона «1» и «Date»</figcaption>
               </figure>
               <div class="explain">
                 <p class="explain-label">Что это значит</p>
-                <p class="explain-lead">Финальный слайд — прощание со слушателями: «Спасибо за внимание!» и подпись автора.</p>
-                <p>В старой версии здесь было «Thank You!» и незаполненные поля шаблона: Lorem ipsum, Date, Your Footer Here, First / Last Name, (123) 456-7890, Your Company. В новой версии их заменили: заголовок переведён на русский, а в подписи — имя автора и школа.</p>
-                <p>Так финал выглядит законченным: зритель видит, кто автор и где он учится. При желании сюда можно добавить вопросы к зрителям — это необязательный пункт чек-листа.</p>
+                <p class="explain-lead">Финальный слайд — прощание со слушателями и приглашение на этот сайт.</p>
+                <p>Сначала «Спасибо за внимание!», затем «Спасибо что вы посмотрели мою презентацию!» и «Если что то было непонятно то пожалуйста посетите этот сайт!». Последней фразой автор и отправляет зрителей сюда, на страницу-разбор.</p>
+                <p><strong>Опечатки:</strong> «что то» пишется через дефис — «что-то», а после «Спасибо» и «непонятно» нужны запятые: «Спасибо, что вы посмотрели мою презентацию! Если что-то было непонятно, то, пожалуйста, посетите этот сайт!»</p>
+                <div class="note"><strong>Чего не хватает на слайде:</strong> остались заглушки шаблона «1» и «Date», а имени автора и школы на этом слайде нет — они только на титульном.</div>
               </div>
             </div>
           </div>
@@ -2750,7 +2839,7 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
     <div class="container">
       <p class="eyebrow" data-reveal="">Бонус · runner2.py</p>
       <h2 class="section-title" id="code-title" data-reveal="">Как устроена игра:<br>четыре строки кода</h2>
-      <p class="section-lead" data-reveal="" style="--d:.08s">Мы открыли <code>runner2.py</code> в PyCharm и выбрали строки, которые объясняют главное: прыжок, управление, уровни и столкновения. Этот же разбор теперь есть на слайде 7 «Код проекта» в презентации.</p>
+      <p class="section-lead" data-reveal="" style="--d:.08s">Мы открыли <code>runner2.py</code> в PyCharm и выбрали строки, которые объясняют главное: прыжок, управление, уровни и столкновения. Это дополнение к слайду 7 «Код проекта»: на нём автор показывает счёт и рекорд, а здесь — другие важные строки.</p>
 
       <div class="code-grid">
         <article class="code-card" data-reveal="">
@@ -2783,7 +2872,7 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
         </article>
       </div>
 
-      <p class="code-foot" data-reveal="">Всего в <code>runner2.py</code> 254 строки: кроме этих фрагментов, там есть отрисовка поля символами, подсчёт рекорда и ускорение игры. Страница разбирает исходный файл из <code>Downloads</code>, а сама презентация открывается в PowerPoint Online.</p>
+      <p class="code-foot" data-reveal="">Всего в <code>runner2.py</code> 254 строки: кроме этих фрагментов, там есть отрисовка поля символами, подсчёт очков и рекорда и ускорение игры. Страница разбирает исходный файл из <code>Downloads</code>, а сама презентация открывается в PowerPoint Online.</p>
     </div>
   </section>
 
@@ -2794,7 +2883,7 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
         <div>
           <p class="eyebrow" data-reveal="">Вычитка</p>
           <h2 class="section-title" id="typos-title" data-reveal="">Опечатки и заглушки<br>в этой версии</h2>
-          <p class="section-lead" data-reveal="" style="--d:.08s">Опечатки из первой версии остались на доске: нажмите на карточку — откроется сравнение «было / стало». Потяните золотую полоску, чтобы рассмотреть каждую букву. Все эти опечатки в обновлённой версии презентации уже исправлены.</p>
+          <p class="section-lead" data-reveal="" style="--d:.08s">В финальной версии презентации остались опечатки и заглушки шаблона. Нажмите на карточку — откроется сравнение «было / стало». Потяните золотую полоску, чтобы рассмотреть каждую букву, и увидите, как это исправить.</p>
         </div>
       </div>
 
@@ -2844,12 +2933,12 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
         </button>
 
         <button type="button" class="fix-card fix-card--wide" aria-expanded="false" aria-controls="fix-more-5" data-compare="5" data-reveal="" style="--d:.18s">
-          <span class="fix-top"><span class="fix-slide">Слайд 6</span><span class="fix-plus" aria-hidden="true"></span></span>
-          <span class="fix-wrong">Lorem ipsum…, Date, Your Footer Here, First / Last Name, (123) 456-7890, Your Company</span>
+          <span class="fix-top"><span class="fix-slide">Слайды 6–13</span><span class="fix-plus" aria-hidden="true"></span></span>
+          <span class="fix-wrong">Заглушки шаблона: «Date» на слайдах 6–13 и «Your Footer Here» на слайде 6</span>
           <span class="fix-more" id="fix-more-5">
             <span class="fix-more-inner">
               <span class="fix-label">Что сделать</span>
-              <span class="fix-right">Заменить заглушки шаблона своими данными — «Апахин Михаил», школа KIBERone, контакты — или убрать их</span>
+              <span class="fix-right">Убрать заглушки или заменить своими данными — например, на слайде 13 подписать «Апахин Михаил · школа KIBERone»</span>
             </span>
           </span>
         </button>
@@ -2889,15 +2978,16 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
         <div class="letter-intro">
           <p class="eyebrow" data-reveal="">Интерактив</p>
           <h2 class="section-title" id="letter-title" data-reveal="">Письмо<br>Деду Морозу</h2>
-          <p class="section-lead" data-reveal="" style="--d:.08s">Чего не хватает этой версии презентации? Отметьте пункты, которые стоит добавить, — и отправьте письмо Деду Морозу, чтобы следующая версия вышла готовой к защите.</p>
-          <p class="letter-tip" data-reveal="" style="--d:.14s">Пункты можно отмечать в любом порядке.<br>Когда выберете все семь — появится кнопка отправки.</p>
+          <p class="section-lead" data-reveal="" style="--d:.08s">Напишите письмо Деду Морозу: отметьте, чего вы желаете проекту, и добавьте пару слов от себя. Всё, что вы отправите, попадёт в «Почту Деда Мороза».</p>
+          <p class="letter-tip" data-reveal="" style="--d:.14s">Пункты можно отмечать в любом порядке.<br>Кнопка отправки появится, когда выберете все семь или напишете пожелание.</p>
+          <p class="letter-tip letter-tip--link" data-reveal="" style="--d:.18s"><a href="#mailbox">Открыть «Почту Деда Мороза» →</a></p>
         </div>
 
         <div class="letter" data-reveal="" style="--d:.1s">
           <div class="letter-head">
             <div>
-              <p class="letter-to">Деду Морозу · от Апахина Михаила</p>
-              <p class="letter-title">Что добавить в следующую версию</p>
+              <p class="letter-to">Деду Морозу · от гостя страницы</p>
+              <p class="letter-title">Что пожелать проекту?</p>
             </div>
             <span class="letter-stamp" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 5h-2l4 5h-3l4 5H5l4-5H6l4-5H8l4-5z" /><path d="M12 18v3" /></svg>
@@ -2909,38 +2999,45 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
             <label class="wish" for="wish-1">
               <input type="checkbox" id="wish-1" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Задачи проекта.</strong> Разложить цель на шаги: герой, спрайты, движение, прыжок, кактусы и очки.</span>
+              <span class="wish-text"><strong>Вычитка.</strong> Исправить опечатки на слайдах 2, 3 и 5 — «у тея», «в торой», «вобрал» — и убрать «хых».</span>
             </label>
             <label class="wish" for="wish-2">
               <input type="checkbox" id="wish-2" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Описание игры.</strong> Кто герой, какие препятствия, чем управлять, как считаются очки и чем игра отличается от Chrome Dino.</span>
+              <span class="wish-text"><strong>Чистый шаблон.</strong> Убрать заглушки «Date» и «Your Footer Here» со слайдов 6–13.</span>
             </label>
             <label class="wish" for="wish-3">
               <input type="checkbox" id="wish-3" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Доказательство работы.</strong> Скриншот или короткое видео игры и небольшой фрагмент кода.</span>
+              <span class="wish-text"><strong>Демонстрация.</strong> Добавить на слайд 11 скриншот или короткое видео игры.</span>
             </label>
             <label class="wish" for="wish-4">
               <input type="checkbox" id="wish-4" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Технические детали.</strong> Какие библиотеки использованы (например, pygame) и как запустить игру.</span>
+              <span class="wish-text"><strong>Технические детали.</strong> Назвать библиотеку (например, pygame) и объяснить, как запустить игру.</span>
             </label>
             <label class="wish" for="wish-5">
               <input type="checkbox" id="wish-5" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Итог и вывод.</strong> Получилось ли достичь цели, чему автор научился и что хочет улучшить.</span>
+              <span class="wish-text"><strong>Правила игры.</strong> Рассказать на слайде 6 про препятствия, столкновения и героя ☺.</span>
             </label>
             <label class="wish" for="wish-6">
               <input type="checkbox" id="wish-6" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Аккуратный финал.</strong> «Спасибо за внимание», имя автора, школа и контакты вместо заглушек шаблона.</span>
+              <span class="wish-text"><strong>Планы.</strong> Уточнить, какие новые препятствия и персонажи появятся в следующей версии.</span>
             </label>
             <label class="wish" for="wish-7">
               <input type="checkbox" id="wish-7" data-wish="">
               <span class="wish-box" aria-hidden="true"></span>
-              <span class="wish-text"><strong>Вычитка текста.</strong> Исправить опечатки со слайдов 2, 3 и 5 и убрать «хых».</span>
+              <span class="wish-text"><strong>Финал.</strong> Добавить на последний слайд имя автора и школу.</span>
             </label>
+          </div>
+
+          <div class="letter-field">
+            <label class="letter-label" for="wish-text">Пожелание Деду Морозу</label>
+            <textarea class="letter-input" id="wish-text" rows="3" maxlength="600" placeholder="Например: пусть игра станет ещё интереснее!"></textarea>
+            <label class="letter-label" for="wish-name">Подпись — по желанию</label>
+            <input class="letter-input" id="wish-name" type="text" maxlength="60" placeholder="Как вас подписать">
           </div>
 
           <div class="letter-foot">
@@ -2955,12 +3052,31 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
     </div>
   </section>
 
+  <!-- ================= ПОЧТА ДЕДА МОРОЗА ================= -->
+  <section class="section section--mail" id="mailbox" aria-labelledby="mailbox-title">
+    <div class="container">
+      <div class="mail-inner">
+        <p class="eyebrow" data-reveal="">Только для Деда Мороза</p>
+        <h2 class="section-title" id="mailbox-title" data-reveal="">Почта Деда Мороза</h2>
+        <p class="section-lead" data-reveal="" style="--d:.06s">Сюда приходят письма с пожеланиями, которые гости оставили на этой странице. Читать их может только Дед Мороз — он знает пароль.</p>
+
+        <form class="mail-gate" id="mail-gate" data-reveal="" style="--d:.1s">
+          <label class="sr-only" for="mail-pass">Пароль</label>
+          <input class="letter-input mail-pass" id="mail-pass" type="password" autocomplete="off" placeholder="Пароль Деда Мороза">
+          <button type="submit" class="send-letter" id="mail-open">Открыть почту</button>
+        </form>
+        <p class="mail-status" id="mail-status" role="status" aria-live="polite"></p>
+        <div class="mail-list" id="mail-list" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ФИНАЛ ================= -->
   <section class="section section--finale" id="finale" aria-labelledby="finale-title">
     <div class="container finale-inner">
       <p class="eyebrow" data-reveal="">Итог</p>
       <h2 class="finale-title" id="finale-title" data-reveal="">С Новым годом!</h2>
-      <p class="finale-text" data-reveal="" style="--d:.08s">В обновлённой версии тринадцать слайдов: они рассказывают, откуда идея, зачем проект, как в него играть, как устроен код и что получилось в итоге. Апахин Михаил, ученик школы KIBERone, вдохновился динозавриком из Google Chrome и сделал на Python в PyCharm собственную бесконечную игру. Опечатки исправлены, заглушки шаблона в финале заменены подписью автора; осталось только добавить демонстрацию игры.</p>
+      <p class="finale-text" data-reveal="" style="--d:.08s">В финальной версии тринадцать слайдов: они рассказывают, откуда идея, зачем проект, как в него играть, как устроен код и что получилось в итоге. Апахин Михаил, ученик школы KIBERone, вдохновился динозавриком из Google Chrome и сделал на Python в PyCharm собственную бесконечную игру. Осталось доделать мелочи: убрать опечатки и заглушки шаблона и добавить демонстрацию игры.</p>
       <div class="finale-actions" data-reveal="" style="--d:.14s">
         <button type="button" class="btn-fire" id="launch-fireworks">Выпустить салют <span aria-hidden="true">✦</span></button>
         <a class="btn-ghost" href="#top"><span aria-hidden="true">↑</span> К началу</a>
@@ -2973,8 +3089,8 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <p>Источники: <code>C:\Users\User\Downloads\PYTHON RUNNER.pptx</code> (6 слайдов, первая версия) и исправленная версия на 13 слайдов. Текст слайдов приведён дословно; сам исходный файл презентации не изменялся.</p>
-      <p>Иллюстрации на странице — картинки из той же презентации. Разбор подготовлен 26 декабря 2026 года.</p>
+      <p>Источники: финальная версия <code>PYTHON RUNNER (1).pptx</code> (13 слайдов) и первая версия <code>C:\Users\User\Downloads\PYTHON RUNNER.pptx</code> (6 слайдов). Текст слайдов приведён дословно; сам исходный файл презентации не изменялся.</p>
+      <p>Иллюстрации на странице — картинки из той же презентации. Разбор обновлён 27 декабря 2026 года.</p>
     </div>
     <p class="footer-sign">PYTHON RUNNER ✦ 2027</p>
   </div>
@@ -3255,20 +3371,20 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
       bodyAfter: 'Я просто хотел сделать игру, в которую можно играть как в динозаврике.<br><mark class="good">без лишней приписки</mark>'
     },
     '4': {
-      kicker: 'Слайд 5 · «Почему я выбрал именно PyCharm?»',
-      title: '«вобрал» → «выбрал»',
+      kicker: 'Слайд 5 · «Почему я вобрал именно PyCharm?»',
+      title: '«вобрал» → «выбрал», запятые',
       titleBefore: 'Почему я <mark class="bad">вобрал</mark> именно PyCharm?',
       titleAfter: 'Почему я <mark class="good">выбрал</mark> именно PyCharm?',
-      bodyBefore: 'PyCharm – это самая лучшая программа которой я пользовался. И ещё я использовал её потому что мы используем её на уроках и поэтому я выбрал именно её.',
-      bodyAfter: 'PyCharm – это самая лучшая программа которой я пользовался. И ещё я использовал её потому что мы используем её на уроках и поэтому я выбрал именно её.'
+      bodyBefore: 'PyCharm – это самая лучшая программа которой я пользовался. И ещё я использовал её потому что мы используем её на уроках.',
+      bodyAfter: 'PyCharm — это самая лучшая программа, которой я пользовался. И ещё я использовал её, потому что мы используем её на уроках.'
     },
     '5': {
-      kicker: 'Слайд 6 · «Thank You!»',
-      title: 'Заглушки шаблона → живые подписи',
-      titleBefore: 'Thank You!',
-      titleAfter: 'Thank You!',
-      bodyBefore: 'Lorem ipsum dolor sit amet, tollit epicuri est ex, exerci accumsan singulis ei mel.<br><mark class="bad">Date · Your Footer Here</mark><br><mark class="bad">First / Last Name · (123) 456-7890 · Your Company</mark>',
-      bodyAfter: 'Спасибо за внимание!<br><mark class="good">Апахин Михаил · школа KIBERone</mark><br><mark class="good">PYTHON RUNNER · 2027</mark>'
+      kicker: 'Слайды 6–13 · заглушки шаблона',
+      title: '«Date» и «Your Footer Here» → без заглушек',
+      titleBefore: 'Код проекта',
+      titleAfter: 'Код проекта',
+      bodyBefore: 'Внизу слайдов 6–13: <mark class="bad">Date</mark><br>На слайде 6: <mark class="bad">Your Footer Here</mark>',
+      bodyAfter: 'Внизу слайдов: <mark class="good">пусто</mark><br>На слайде 13: <mark class="good">Апахин Михаил · школа KIBERone</mark>'
     }
   };
 
@@ -3363,25 +3479,86 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
     if (e.key === 'Escape' || e.key === 'Esc') closeCompare();
   });
 
-  /* ---------- Письмо Деду Морозу ---------- */
+  /* ---------- Письмо Деду Морозу и почта Деда Мороза ---------- */
 
   var wishInputs = Array.prototype.slice.call(doc.querySelectorAll('.wish input[type="checkbox"]'));
   var wishStatus = doc.getElementById('wish-status');
   var wishFill = doc.getElementById('wish-fill');
   var sendBtn = doc.getElementById('send-letter');
+  var wishText = doc.getElementById('wish-text');
+  var wishName = doc.getElementById('wish-name');
   var letterSent = false;
+  var letterSending = false;
+
+  // Хранилище писем: одна запись в бесплатном JSON-хранилище restful-api.dev.
+  var MAIL_API = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2b67cc0ea6d27';
+  // В коде страницы лежит только контрольная сумма пароля, не сам пароль.
+  var MAIL_PASS_HASH = '748a212e';
+
+  function passHash(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  function mailRead() {
+    return fetch(MAIL_API + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read ' + r.status);
+      return r.json();
+    }).then(function (obj) {
+      var wishes = obj && obj.data && Array.isArray(obj.data.wishes) ? obj.data.wishes : [];
+      return { name: (obj && obj.name) || 'python-runner-pochta-ded-moroz-2027', wishes: wishes };
+    });
+  }
+
+  function mailWrite(state) {
+    return fetch(MAIL_API, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: state.name, data: { wishes: state.wishes } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('write ' + r.status);
+      return r.json();
+    });
+  }
+
+  function formatMailDate(ts) {
+    try {
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' +
+        d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    } catch (err) { return ''; }
+  }
+
+  function wishTitle(inp) {
+    var label = inp.closest ? inp.closest('.wish') : null;
+    var strong = label ? label.querySelector('.wish-text strong') : null;
+    return strong ? strong.textContent.replace(/\.$/, '') : '';
+  }
+
+  function wishReady() {
+    var checked = 0;
+    wishInputs.forEach(function (inp) { if (inp.checked) checked++; });
+    var typed = wishText && wishText.value.replace(/\s+/g, ' ').trim().length >= 3;
+    return checked === wishInputs.length || typed;
+  }
 
   function updateWishes() {
     if (!wishInputs.length) return;
     var totalW = wishInputs.length;
     var checked = 0;
     wishInputs.forEach(function (inp) { if (inp.checked) checked++; });
-    var all = checked === totalW;
+    var ready = wishReady();
 
     if (wishStatus) {
-      wishStatus.textContent = all
-        ? 'Выбрано ' + checked + ' из ' + totalW + ' — всё готово!'
-        : 'Выбрано ' + checked + ' из ' + totalW;
+      if (letterSent) wishStatus.textContent = 'Письмо отправлено! Спасибо — оно уже ждёт Деда Мороза.';
+      else if (checked === totalW) wishStatus.textContent = 'Выбрано ' + checked + ' из ' + totalW + ' — всё готово!';
+      else if (ready) wishStatus.textContent = 'Пожелание записано — можно отправлять.';
+      else wishStatus.textContent = 'Выбрано ' + checked + ' из ' + totalW;
     }
     if (wishFill) wishFill.style.width = Math.round((checked / totalW) * 100) + '%';
 
@@ -3391,9 +3568,9 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
         sendBtn.disabled = true;
         sendBtn.textContent = 'Письмо отправлено ✓';
       } else {
-        sendBtn.hidden = !all;
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Отправить письмо Деду Морозу';
+        sendBtn.hidden = !ready;
+        sendBtn.disabled = letterSending;
+        sendBtn.textContent = letterSending ? 'Отправляем…' : 'Отправить письмо Деду Морозу';
       }
     }
   }
@@ -3404,16 +3581,113 @@ if PLAYER_X in obstacles and height &lt; obstacles[PLAYER_X]:
       updateWishes();
     });
   });
+  if (wishText) wishText.addEventListener('input', function () { if (letterSent) letterSent = false; updateWishes(); });
 
   if (sendBtn) {
     sendBtn.addEventListener('click', function () {
-      if (sendBtn.disabled) return;
-      letterSent = true;
+      if (sendBtn.disabled || letterSending) return;
+      letterSending = true;
       updateWishes();
-      launchFireworks('Письмо Деду Морозу отправлено! С Новым годом!');
+      var picked = [];
+      wishInputs.forEach(function (inp) { if (inp.checked) picked.push(wishTitle(inp)); });
+      var entry = {
+        d: Date.now(),
+        n: (wishName && wishName.value.trim().slice(0, 60)) || '',
+        m: (wishText && wishText.value.trim().slice(0, 600)) || '',
+        w: picked
+      };
+      mailRead().then(function (state) {
+        state.wishes.push(entry);
+        if (state.wishes.length > 500) state.wishes = state.wishes.slice(-500);
+        return mailWrite(state);
+      }).then(function () {
+        letterSending = false;
+        letterSent = true;
+        updateWishes();
+        launchFireworks('Письмо Деду Морозу отправлено! С Новым годом!');
+      }).catch(function () {
+        letterSending = false;
+        updateWishes();
+        showToast('Не получилось отправить письмо. Проверьте интернет и попробуйте ещё раз.');
+      });
     });
   }
   updateWishes();
+
+  /* ---------- Почта Деда Мороза: просмотр пожеланий по паролю ---------- */
+
+  var mailGate = doc.getElementById('mail-gate');
+  var mailPassInput = doc.getElementById('mail-pass');
+  var mailOpenBtn = doc.getElementById('mail-open');
+  var mailStatusEl = doc.getElementById('mail-status');
+  var mailList = doc.getElementById('mail-list');
+  var mailUnlocked = false;
+
+  function renderMail(wishes) {
+    if (!mailList) return;
+    while (mailList.firstChild) mailList.removeChild(mailList.firstChild);
+    mailList.hidden = false;
+    if (!wishes.length) {
+      var empty = doc.createElement('p');
+      empty.className = 'mail-empty';
+      empty.textContent = 'Писем пока нет. Напишите первое пожелание — оно появится здесь.';
+      mailList.appendChild(empty);
+      return;
+    }
+    wishes.slice().sort(function (a, b) { return (b.d || 0) - (a.d || 0); }).forEach(function (w) {
+      var item = doc.createElement('article');
+      item.className = 'mail-item';
+      var meta = doc.createElement('p');
+      meta.className = 'mail-meta';
+      meta.textContent = formatMailDate(w.d) + (w.n ? ' · ' + w.n : '');
+      item.appendChild(meta);
+      if (w.m) {
+        var textEl = doc.createElement('p');
+        textEl.className = 'mail-text';
+        textEl.textContent = w.m;
+        item.appendChild(textEl);
+      }
+      if (w.w && w.w.length) {
+        var pickedEl = doc.createElement('p');
+        pickedEl.className = 'mail-picked';
+        pickedEl.textContent = 'Отметил(а): ' + w.w.join(', ');
+        item.appendChild(pickedEl);
+      }
+      mailList.appendChild(item);
+    });
+  }
+
+  function loadMailbox() {
+    if (mailStatusEl) mailStatusEl.textContent = 'Загружаем письма…';
+    mailRead().then(function (state) {
+      if (mailStatusEl) mailStatusEl.textContent = state.wishes.length
+        ? 'Писем: ' + state.wishes.length + '. Список обновлён только что.'
+        : 'Почта пуста.';
+      renderMail(state.wishes);
+    }).catch(function () {
+      if (mailStatusEl) mailStatusEl.textContent = 'Не получилось загрузить письма. Проверьте интернет и попробуйте ещё раз.';
+    });
+  }
+
+  if (mailGate) {
+    mailGate.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!mailUnlocked) {
+        var val = mailPassInput ? mailPassInput.value : '';
+        if (passHash(val) === MAIL_PASS_HASH) {
+          mailUnlocked = true;
+          if (mailPassInput) mailPassInput.value = '';
+          if (mailOpenBtn) mailOpenBtn.textContent = 'Обновить письма';
+          if (mailPassInput) mailPassInput.hidden = true;
+          loadMailbox();
+        } else if (mailStatusEl) {
+          mailStatusEl.textContent = 'Неверный пароль. Попробуйте ещё раз.';
+        }
+        return;
+      }
+      loadMailbox();
+    });
+  }
 
   /* ---------- Кнопка салюта в финале ---------- */
 
